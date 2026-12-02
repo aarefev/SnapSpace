@@ -32,4 +32,4 @@ COPY --from=backend-build /backend/target/*.jar app.jar
 
 EXPOSE 10000
 
-CMD ["sh", "-c", "exec java -Xms64m -Xmx256m -XX:ActiveProcessorCount=2 -jar app.jar --server.address=0.0.0.0 --server.port=${PORT:-10000}"]
+CMD ["sh", "-c", "exec java -Xms64m -Xmx256m -jar app.jar --server.address=0.0.0.0 --server.port=${PORT:-10000}"]
