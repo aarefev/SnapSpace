@@ -46,6 +46,25 @@ export default function PostCard({post, onChanged}: Props) {
         }
     }
 
+    async function deletePost() {
+        if (!window.confirm("Удалить публикацию?")) return;
+
+        setBusy(true);
+        setError("");
+
+        try {
+            await mutate<void>(`/api/posts/${post.id}`, {
+                method: "DELETE",
+            });
+
+            await onChanged();
+        } catch (e: unknown) {
+            setError(errorMessage(e));
+        } finally {
+            setBusy(false);
+        }
+    }
+
     async function showLikes() {
         if (likedUsers !== null) {
             setLikedUsers(null);
@@ -132,11 +151,22 @@ export default function PostCard({post, onChanged}: Props) {
                         {" "}{post.caption}
                     </p>
                 )}
+                <div className="flex justify-between">
+                    <div className="flex flex-wrap gap-2 text-sm text-purple-600">
+                        {post.hashtags.map((tag) => (
+                            <span key={tag}>#{tag}</span>
+                        ))}
+                    </div>
 
-                <div className="flex flex-wrap gap-2 text-sm text-purple-600">
-                    {post.hashtags.map((tag) => (
-                        <span key={tag}>#{tag}</span>
-                    ))}
+                    {user === post.author && (
+                        <button
+                            onClick={deletePost}
+                            disabled={busy}
+                            className="text-sm text-red-600 hover:text-red-700"
+                        >
+                            Удалить
+                        </button>
+                    )}
                 </div>
 
                 {error && (

@@ -84,4 +84,15 @@ public class PostController {
         return postService.getLikedUsernames(id);
     }
 
+
+    @DeleteMapping("/{id}")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    public void deletePost(
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails user) {
+
+        postService.deletePost(id, user.getUsername());
+    }
+
+
 }

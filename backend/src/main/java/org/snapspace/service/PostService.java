@@ -196,4 +196,20 @@ public class PostService {
         return postRepository.findLikedUsernames(postId);
     }
 
+
+    @Transactional
+    public void deletePost(Long id, String username) {
+        Post post = getById(id);
+
+        if (!post.getAuthor().getUsername().equals(username)) {
+            throw new ResponseStatusException(
+                    HttpStatus.FORBIDDEN,
+                    "Вы можете удалять только свои публикации"
+            );
+        }
+
+        postRepository.delete(post);
+    }
+
+
 }

@@ -1,4 +1,3 @@
-
 package org.snapspace.dto;
 
 import java.time.Instant;
